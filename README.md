@@ -37,6 +37,7 @@ your repo and installs from your latest GitHub release.
 | `types/extension-api.ts` | Kothar's extension API types (MIT), copied in. `npm run update-types` fetches the latest. |
 | `scripts/check.mjs` | Checks the built extension as Kothar will. |
 | `.github/workflows/release.yml` | On a `v*` tag, builds and checks `main.mjs` and publishes it with `manifest.json`. |
+| `.github/workflows/api-drift.yml` | Weekly, fetches the latest API types and fails if the copy here is out of date or the code no longer typechecks. Commits nothing. |
 
 Kothar's extension API isn't on npm, so the types are copied into the repo. They're types only, so nothing from them
 ends up in `main.mjs`.

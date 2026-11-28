@@ -1,0 +1,32 @@
+name: API drift
+# Weekly: copy Kothar's latest extension API types and check the template still builds against them. Fails when the
+# committed copy in types/extension-api.ts is out of date, or the code no longer typechecks. Commits nothing: fix it
+# with npm run update-types in a PR.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run update-types
+      - name: Typecheck against the latest API
+        run: npm run typecheck
+      - run: npm run build
+      - run: npm run check
+      - name: The committed types are current
+        run: |
+          if ! git diff --quiet -- types/extension-api.ts; then
+            git diff --stat -- types/extension-api.ts
+            echo "::error file=types/extension-api.ts::Kothar's extension API changed. Run npm run update-types and commit the result."
+            exit 1
+          fi
