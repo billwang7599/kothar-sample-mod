@@ -8,13 +8,19 @@ import { pathToFileURL } from 'node:url'
 const ID = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/
 const VERSION = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/
 const MAX_EXTENSION_BYTES = 5 * 1024 * 1024
-// Kept in step with Kothar's packages/core/src/extensions.ts.
-const USES = ['tools', 'mcpServers', 'instructions', 'permissions', 'transforms', 'events', 'panels', 'commands', 'settings', 'chats', 'setup', 'readChats', 'sendMessages', 'accounts', 'run']
+// Kept in step with Kothar's ExtensionUse type and the FIELD_USES table in packages/core/src/extensions.ts.
+const USES = ['tools', 'mcpServers', 'instructions', 'permissions', 'transforms', 'events', 'panels', 'commands', 'settings', 'chats', 'setup', 'memory', 'readChats', 'sendMessages', 'accounts', 'run', 'models', 'network', 'files']
 const FIELD_USES = {
   tools: 'tools',
+  toolsFor: 'tools',
   mcpServers: 'mcpServers',
   instructions: 'instructions',
+  prompts: 'instructions',
+  onTurnSent: 'readChats',
+  onActivity: 'readChats',
+  onUsage: 'readChats',
   onPermissionRequested: 'permissions',
+  turnOptions: 'permissions',
   transformMessage: 'transforms',
   transformOutput: 'transforms',
   onEvent: 'events',
@@ -25,12 +31,30 @@ const FIELD_USES = {
   onChatCreated: 'events',
   onChatRemoved: 'events',
   onChatArchived: 'events',
+  onMessagesRemoved: 'events',
+  onSpaceRemoved: 'events',
   onLimitReached: 'events',
   panels: 'panels',
   commands: 'commands',
+  messageActions: 'commands',
+  messageDetails: 'panels',
+  noteViews: 'panels',
+  composerToggles: 'commands',
   settings: 'settings',
+  spaceSettings: 'settings',
+  migrateSettings: 'settings',
+  settingsView: 'settings',
+  onSettingsChanged: 'settings',
   chats: 'chats',
   setup: 'setup',
+  memory: 'memory',
+  onStart: 'events',
+  onDependencyChanged: 'events',
+  onStop: 'events',
+  onWaitAction: 'panels',
+  processes: 'panels',
+  onProcessAction: 'panels',
+  onProcessesChanged: 'panels',
 }
 
 const fail = (message) => {

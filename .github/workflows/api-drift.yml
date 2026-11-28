@@ -1,7 +1,5 @@
 name: API drift
-# Weekly: copy Kothar's latest extension API types and check the template still builds against them. Fails when the
-# committed copy in types/extension-api.ts is out of date, or the code no longer typechecks. Commits nothing: fix it
-# with npm run update-types in a PR.
+# Weekly: fails when Kothar main's extension API or its uses table has moved past this template. Commits nothing.
 on:
   schedule:
     - cron: '17 6 * * 1'
@@ -23,6 +21,8 @@ jobs:
         run: npm run typecheck
       - run: npm run build
       - run: npm run check
+      - name: check.mjs's uses lists match Kothar's
+        run: node scripts/uses-drift.mjs
       - name: The committed types are current
         run: |
           if ! git diff --quiet -- types/extension-api.ts; then
