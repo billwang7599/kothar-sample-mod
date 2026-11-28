@@ -84,7 +84,7 @@ you change it, run `npm run build`, press **Reinstall** in the Marketplace, and 
 2. Tag it: `git tag v1.2.0 && git push --tags`. The tag must be `v` plus the manifest's version. The release workflow
    builds, checks and publishes `manifest.json` and `main.mjs`.
 3. The first time only, submit it to the catalog with a PR to
-   [kothar-marketplace](https://github.com/billwang7599/kothar-marketplace#submit-a-theme-or-mod).
+   [kothar-marketplace](https://github.com/billwang7599/kothar-marketplace#submit-a-theme-or-extension).
 
 After that, each release you publish reaches users as **Update** on their Marketplace page, without another review.
 Users update when they choose. If an update lists more in `uses` than before, Kothar turns the extension off until they
