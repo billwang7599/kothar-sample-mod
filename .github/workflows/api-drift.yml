@@ -1,0 +1,32 @@
+name: API drift
+# Weekly: fails when Kothar main's extension API or its uses table has moved past this template. Commits nothing.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run update-types
+      - name: Typecheck against the latest API
+        run: npm run typecheck
+      - run: npm run build
+      - run: npm run check
+      - name: check.mjs's uses lists match Kothar's
+        run: node scripts/uses-drift.mjs
+      - name: The committed types are current
+        run: |
+          if ! git diff --quiet -- types/extension-api.ts; then
+            git diff --stat -- types/extension-api.ts
+            echo "::error file=types/extension-api.ts::Kothar's extension API changed. Run npm run update-types and commit the result."
+            exit 1
+          fi
